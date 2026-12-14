@@ -15,7 +15,7 @@ export default defineConfig({
     // The stylesheet is still emitted as ./dist/style.css (see assetFileNames)
     // and remains available via the `./style.css` package export.
     libInjectCss(),
-    dts({ rollupTypes: true }), // Output .d.ts files
+    dts({ bundleTypes: true }), // Output a single bundled .d.ts file
   ],
   build: {
     target: 'esnext',

@@ -103,7 +103,7 @@ describe("useToast hook + toast()", () => {
   })
 
   it("returns id / dismiss / update handles from toast()", () => {
-    const { result } = renderHook(() => useToast())
+    renderHook(() => useToast())
     let handle: ReturnType<typeof toast>
 
     act(() => {

@@ -32,14 +32,27 @@ export const Highlighter = ({
   transitionDuration,
 }: HighlighterProps) => {
   const { hash } = useLocation();
-  const [highlighted, setHighlighted] = useState<string | null>(null);
+  const [highlighted, setHighlighted] = useState<string | null>(() =>
+    hash ? hash.substring(1) : null,
+  );
+
+  // Apply the highlight during render when the hash changes — the pattern
+  // React recommends for store-driven state adjustment — instead of calling
+  // setState synchronously inside an effect.
+  const [prevHash, setPrevHash] = useState(hash);
+  if (hash !== prevHash) {
+    setPrevHash(hash);
+    setHighlighted(hash.substring(1));
+  }
 
   const timerDuration =
     (highlightDuration ?? defaultHighlightDuration) +
     (transitionDuration ?? defaultTransitionDuration);
 
+  // The only effect-driven state update is the asynchronous timeout callback,
+  // which react-hooks/set-state-in-effect does not flag.
   useEffect(() => {
-    setHighlighted(hash.substring(1));
+    if (!highlighted) return;
 
     const timeoutId = setTimeout(() => {
       setHighlighted(null);
@@ -47,7 +60,7 @@ export const Highlighter = ({
 
     // Cleanup function to clear the timeout if the component unmounts
     return () => clearTimeout(timeoutId);
-  }, [hash, timerDuration]);
+  }, [highlighted, timerDuration]);
 
   const value = useMemo<HighlighterContextProps>(
     () => ({

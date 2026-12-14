@@ -25,19 +25,13 @@ describe("RadioGroup", () => {
     renderGroup()
     screen
       .getAllByRole("radio")
-      .forEach((r) => expect(r).toHaveAttribute("aria-checked", "false"))
+      .forEach((r) => expect(r).not.toBeChecked())
   })
 
   it("selects the defaultValue item (uncontrolled)", () => {
     renderGroup({ defaultValue: "banana" })
-    expect(screen.getByRole("radio", { name: "banana" })).toHaveAttribute(
-      "aria-checked",
-      "true"
-    )
-    expect(screen.getByRole("radio", { name: "apple" })).toHaveAttribute(
-      "aria-checked",
-      "false"
-    )
+    expect(screen.getByRole("radio", { name: "banana" })).toBeChecked()
+    expect(screen.getByRole("radio", { name: "apple" })).not.toBeChecked()
   })
 
   it("selects an item on click and calls onValueChange", async () => {
@@ -47,10 +41,7 @@ describe("RadioGroup", () => {
 
     await user.click(screen.getByRole("radio", { name: "cherry" }))
     expect(onValueChange).toHaveBeenCalledWith("cherry")
-    expect(screen.getByRole("radio", { name: "cherry" })).toHaveAttribute(
-      "aria-checked",
-      "true"
-    )
+    expect(screen.getByRole("radio", { name: "cherry" })).toBeChecked()
   })
 
   it("only one item is selected at a time", async () => {
@@ -59,14 +50,8 @@ describe("RadioGroup", () => {
     await user.click(screen.getByRole("radio", { name: "apple" }))
     await user.click(screen.getByRole("radio", { name: "banana" }))
 
-    expect(screen.getByRole("radio", { name: "apple" })).toHaveAttribute(
-      "aria-checked",
-      "false"
-    )
-    expect(screen.getByRole("radio", { name: "banana" })).toHaveAttribute(
-      "aria-checked",
-      "true"
-    )
+    expect(screen.getByRole("radio", { name: "apple" })).not.toBeChecked()
+    expect(screen.getByRole("radio", { name: "banana" })).toBeChecked()
   })
 
   it("respects controlled value", async () => {
@@ -81,10 +66,7 @@ describe("RadioGroup", () => {
     await user.click(screen.getByRole("radio", { name: "banana" }))
     expect(onValueChange).toHaveBeenCalledWith("banana")
     // controlled: still apple
-    expect(screen.getByRole("radio", { name: "apple" })).toHaveAttribute(
-      "aria-checked",
-      "true"
-    )
+    expect(screen.getByRole("radio", { name: "apple" })).toBeChecked()
 
     rerender(
       <RadioGroup aria-label="fruit" value="banana" onValueChange={onValueChange}>
@@ -92,10 +74,7 @@ describe("RadioGroup", () => {
         <RadioGroupItem value="banana" aria-label="banana" />
       </RadioGroup>
     )
-    expect(screen.getByRole("radio", { name: "banana" })).toHaveAttribute(
-      "aria-checked",
-      "true"
-    )
+    expect(screen.getByRole("radio", { name: "banana" })).toBeChecked()
   })
 
   it("moves roving focus with arrow keys", async () => {
@@ -123,7 +102,7 @@ describe("RadioGroup", () => {
     banana.focus()
     await user.keyboard(" ")
     expect(onValueChange).toHaveBeenCalledWith("banana")
-    expect(banana).toHaveAttribute("aria-checked", "true")
+    expect(banana).toBeChecked()
   })
 
   it("disables a single item so it cannot be selected", async () => {

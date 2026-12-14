@@ -182,7 +182,7 @@ describe("Autocomplete", () => {
     await user.type(input, "ali")
     const listbox = await screen.findByRole("listbox")
     await user.click(within(listbox).getByText("Alice Adams"))
-    expect(input.value).toBe("")
+    expect(input).toHaveValue("")
   })
 
   it("renders a leading node for an option", async () => {

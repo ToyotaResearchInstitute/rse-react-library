@@ -5,9 +5,10 @@
    `tailwindcss-animate` plugin needed to compile this library's own components
    and Storybook. */
 import sharedConfig from './lib/tailwind.config';
+import tailwindcssAnimate from 'tailwindcss-animate';
 
 export default {
   ...sharedConfig,
   content: ['./lib/**/*.{js,ts,jsx,tsx}'],
-  plugins: [require('tailwindcss-animate')],
+  plugins: [tailwindcssAnimate],
 };

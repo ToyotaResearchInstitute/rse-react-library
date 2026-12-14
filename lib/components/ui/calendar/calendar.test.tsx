@@ -49,7 +49,7 @@ describe("Calendar", () => {
     await user.click(screen.getByRole("gridcell", { name: "20" }))
 
     expect(onChange).toHaveBeenCalledTimes(1)
-    const arg = onChange.mock.calls[0][0] as Date
+    const arg = onChange.mock.calls[0]?.[0] as Date
     expect(arg.getFullYear()).toBe(2024)
     expect(arg.getMonth()).toBe(0)
     expect(arg.getDate()).toBe(20)

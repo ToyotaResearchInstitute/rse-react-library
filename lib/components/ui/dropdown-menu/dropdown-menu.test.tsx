@@ -176,7 +176,7 @@ describe("DropdownMenuCheckboxItem", () => {
       </DropdownMenu>
     )
     const item = await screen.findByRole("menuitemcheckbox", { name: "Show grid" })
-    expect(item).toHaveAttribute("aria-checked", "true")
+    expect(item).toBeChecked()
   })
 
   it("fires onCheckedChange when toggled", async () => {
@@ -222,11 +222,11 @@ describe("DropdownMenuCheckboxItem", () => {
     }
     render(<Controlled />)
     const item = await screen.findByRole("menuitemcheckbox", { name: "Show grid" })
-    expect(item).toHaveAttribute("aria-checked", "false")
+    expect(item).not.toBeChecked()
     await user.click(item)
     expect(
       await screen.findByRole("menuitemcheckbox", { name: "Show grid" })
-    ).toHaveAttribute("aria-checked", "true")
+    ).toBeChecked()
   })
 })
 
@@ -245,8 +245,8 @@ describe("DropdownMenuRadioGroup / RadioItem", () => {
     )
     const a = await screen.findByRole("menuitemradio", { name: "Option A" })
     const b = await screen.findByRole("menuitemradio", { name: "Option B" })
-    expect(a).toHaveAttribute("aria-checked", "false")
-    expect(b).toHaveAttribute("aria-checked", "true")
+    expect(a).not.toBeChecked()
+    expect(b).toBeChecked()
   })
 
   it("fires onValueChange when a radio item is selected", async () => {

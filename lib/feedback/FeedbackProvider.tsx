@@ -3,7 +3,6 @@ import { FeedbackContext, type FeedbackContextProps, type ShowDialogFn } from '.
 import { useTRIAppContext } from '../tri-app';
 
 declare global {
-  // eslint-disable-next-line no-var
   var ATL_JQ_PAGE_PROPS: null | {
     triggerFunction: (fn: ShowDialogFn) => void;
   };
