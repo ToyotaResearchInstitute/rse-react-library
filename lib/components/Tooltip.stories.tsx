@@ -6,7 +6,6 @@ import {
   Tooltip,
   TooltipTrigger,
   TooltipContent,
-  AnnotationTooltip,
 } from "./ui/tooltip";
 import { cn } from "./ui/utils";
 

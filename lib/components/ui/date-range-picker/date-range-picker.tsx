@@ -173,11 +173,17 @@ const DateRangePicker = React.forwardRef<HTMLButtonElement, DateRangePickerProps
     const [open, setOpen] = React.useState(false);
     const [draft, setDraft] = React.useState<DateRange>(value ?? {});
     const [viewDate, setViewDate] = React.useState(() => startOfDay(value?.from ?? new Date()));
-    const presets = React.useMemo(buildPresets, []);
+    const presets = React.useMemo(() => buildPresets(), []);
 
-    React.useEffect(() => {
+    // Sync `draft` from the controlled `value` when the popover opens, or while
+    // it is open if `value` changes. Done during render — the pattern React
+    // recommends for prop-driven state adjustment — so the popover never paints
+    // a stale draft and no effect-driven re-render is needed.
+    const [lastSync, setLastSync] = React.useState({ open, value });
+    if (lastSync.open !== open || lastSync.value !== value) {
+      setLastSync({ open, value });
       if (open) setDraft(value ?? {});
-    }, [open, value]);
+    }
 
     const label =
       value?.from && value?.to

@@ -63,7 +63,7 @@ async function findOption(name: string) {
 }
 
 /** Open the popover by clicking the trigger and return the option list container. */
-async function openMenu(user: ReturnType<typeof userEvent.setup>, _triggerName?: RegExp | string) {
+async function openMenu(user: ReturnType<typeof userEvent.setup>) {
   await user.click(getTrigger())
   // options render as buttons in the portal; wait for the first one
   return screen.findByRole("button", { name: OPTIONS[0] })
@@ -78,7 +78,7 @@ describe("Multiselect", () => {
   it("opens the popover and lists all options", async () => {
     const user = userEvent.setup()
     render(<Harness />)
-    await openMenu(user, "Select fruit")
+    await openMenu(user)
     OPTIONS.forEach((opt) => {
       expect(screen.getByRole("button", { name: opt })).toBeInTheDocument()
     })
@@ -87,7 +87,7 @@ describe("Multiselect", () => {
   it("renders a checkbox for each option", async () => {
     const user = userEvent.setup()
     render(<Harness />)
-    await openMenu(user, "Select fruit")
+    await openMenu(user)
     expect(screen.getAllByRole("checkbox")).toHaveLength(3)
   })
 
@@ -95,7 +95,7 @@ describe("Multiselect", () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
     render(<Harness onChange={onChange} />)
-    await openMenu(user, "Select fruit")
+    await openMenu(user)
     await user.click(screen.getByRole("button", { name: "Banana" }))
     expect(onChange).toHaveBeenLastCalledWith(["Banana"])
   })
@@ -156,7 +156,7 @@ describe("Multiselect", () => {
     const user = userEvent.setup()
     const onChange = vi.fn()
     render(<Harness onChange={onChange} />)
-    await openMenu(user, "Select fruit")
+    await openMenu(user)
     await user.click(screen.getByRole("button", { name: "Apple" }))
     await user.click(screen.getByRole("button", { name: "Cherry" }))
     expect(onChange).toHaveBeenLastCalledWith(["Apple", "Cherry"])

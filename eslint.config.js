@@ -39,6 +39,11 @@ export default tseslint.config(
   ...storybook.configs['flat/recommended'],
   {
     rules: {
+      // react/prop-types is redundant in this TypeScript-only codebase — types
+      // replace runtime propTypes (see the eslint-plugin-react docs) — and it
+      // reports false positives on forwardRef generics, where the HTMLAttributes
+      // props (className, type, ...) are invisible to the rule.
+      'react/prop-types': 'off',
       // New rule in eslint-plugin-storybook 11: it wants story type imports
       // (Meta, StoryObj) from the framework package. Storybook 8.6 only exports
       // those types from the renderer package (@storybook/react) — @storybook/

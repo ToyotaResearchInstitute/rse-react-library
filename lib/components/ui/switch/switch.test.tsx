@@ -13,7 +13,7 @@ describe("Switch", () => {
   it("defaults to unchecked", () => {
     render(<Switch aria-label="s" />)
     const sw = screen.getByRole("switch")
-    expect(sw).toHaveAttribute("aria-checked", "false")
+    expect(sw).not.toBeChecked()
     expect(sw).toHaveAttribute("data-state", "unchecked")
   })
 
@@ -23,16 +23,16 @@ describe("Switch", () => {
     const sw = screen.getByRole("switch")
 
     await user.click(sw)
-    expect(sw).toHaveAttribute("aria-checked", "true")
+    expect(sw).toBeChecked()
     expect(sw).toHaveAttribute("data-state", "checked")
 
     await user.click(sw)
-    expect(sw).toHaveAttribute("aria-checked", "false")
+    expect(sw).not.toBeChecked()
   })
 
   it("respects defaultChecked", () => {
     render(<Switch aria-label="s" defaultChecked />)
-    expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "true")
+    expect(screen.getByRole("switch")).toBeChecked()
   })
 
   it("calls onCheckedChange with the new value", async () => {
@@ -54,10 +54,10 @@ describe("Switch", () => {
     const sw = screen.getByRole("switch")
     await user.click(sw)
     expect(onCheckedChange).toHaveBeenCalledWith(true)
-    expect(sw).toHaveAttribute("aria-checked", "false")
+    expect(sw).not.toBeChecked()
 
     rerender(<Switch aria-label="s" checked onCheckedChange={onCheckedChange} />)
-    expect(sw).toHaveAttribute("aria-checked", "true")
+    expect(sw).toBeChecked()
   })
 
   it("is disabled and does not toggle", async () => {
@@ -104,6 +104,6 @@ describe("Switch", () => {
     const sw = screen.getByRole("switch")
     sw.focus()
     await user.keyboard(" ")
-    expect(sw).toHaveAttribute("aria-checked", "true")
+    expect(sw).toBeChecked()
   })
 })

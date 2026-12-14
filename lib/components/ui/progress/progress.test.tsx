@@ -11,15 +11,12 @@ describe("Progress", () => {
 
   it("reflects the value via aria-valuenow", () => {
     render(<Progress value={40} />)
-    expect(screen.getByRole("progressbar")).toHaveAttribute(
-      "aria-valuenow",
-      "40"
-    )
+    expect(screen.getByRole("progressbar")).toHaveValue(40)
   })
 
   it("defaults value to 0", () => {
     render(<Progress />)
-    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0")
+    expect(screen.getByRole("progressbar")).toHaveValue(0)
   })
 
   it("translates the indicator based on value", () => {
@@ -74,27 +71,24 @@ describe("CircularProgress", () => {
   it("renders with role progressbar and aria attributes", () => {
     render(<CircularProgress value={60} />)
     const pb = screen.getByRole("progressbar")
-    expect(pb).toHaveAttribute("aria-valuenow", "60")
+    expect(pb).toHaveValue(60)
     expect(pb).toHaveAttribute("aria-valuemin", "0")
     expect(pb).toHaveAttribute("aria-valuemax", "100")
   })
 
   it("defaults value to 0", () => {
     render(<CircularProgress />)
-    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0")
+    expect(screen.getByRole("progressbar")).toHaveValue(0)
   })
 
   it("clamps values over 100", () => {
     render(<CircularProgress value={150} />)
-    expect(screen.getByRole("progressbar")).toHaveAttribute(
-      "aria-valuenow",
-      "100"
-    )
+    expect(screen.getByRole("progressbar")).toHaveValue(100)
   })
 
   it("clamps negative values to 0", () => {
     render(<CircularProgress value={-30} />)
-    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0")
+    expect(screen.getByRole("progressbar")).toHaveValue(0)
   })
 
   it("shows the rounded percentage by default", () => {

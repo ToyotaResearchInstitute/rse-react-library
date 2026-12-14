@@ -13,7 +13,7 @@ describe("Checkbox", () => {
   it("defaults to unchecked", () => {
     render(<Checkbox aria-label="cb" />)
     const cb = screen.getByRole("checkbox")
-    expect(cb).toHaveAttribute("aria-checked", "false")
+    expect(cb).not.toBeChecked()
     expect(cb).toHaveAttribute("data-state", "unchecked")
   })
 
@@ -23,16 +23,16 @@ describe("Checkbox", () => {
     const cb = screen.getByRole("checkbox")
 
     await user.click(cb)
-    expect(cb).toHaveAttribute("aria-checked", "true")
+    expect(cb).toBeChecked()
     expect(cb).toHaveAttribute("data-state", "checked")
 
     await user.click(cb)
-    expect(cb).toHaveAttribute("aria-checked", "false")
+    expect(cb).not.toBeChecked()
   })
 
   it("respects defaultChecked (uncontrolled)", () => {
     render(<Checkbox aria-label="cb" defaultChecked />)
-    expect(screen.getByRole("checkbox")).toHaveAttribute("aria-checked", "true")
+    expect(screen.getByRole("checkbox")).toBeChecked()
   })
 
   it("calls onCheckedChange with the new value", async () => {
@@ -52,17 +52,17 @@ describe("Checkbox", () => {
       <Checkbox aria-label="cb" checked={false} onCheckedChange={onCheckedChange} />
     )
     const cb = screen.getByRole("checkbox")
-    expect(cb).toHaveAttribute("aria-checked", "false")
+    expect(cb).not.toBeChecked()
 
     await user.click(cb)
     expect(onCheckedChange).toHaveBeenCalledWith(true)
     // still false because controlled and parent didn't update
-    expect(cb).toHaveAttribute("aria-checked", "false")
+    expect(cb).not.toBeChecked()
 
     rerender(
       <Checkbox aria-label="cb" checked onCheckedChange={onCheckedChange} />
     )
-    expect(cb).toHaveAttribute("aria-checked", "true")
+    expect(cb).toBeChecked()
   })
 
   it("renders the check indicator when checked", () => {
@@ -75,7 +75,7 @@ describe("Checkbox", () => {
     render(<Checkbox aria-label="cb" checked="indeterminate" />)
     const cb = screen.getByRole("checkbox")
     expect(cb).toHaveAttribute("data-state", "indeterminate")
-    expect(cb).toHaveAttribute("aria-checked", "mixed")
+    expect(cb).toBePartiallyChecked()
   })
 
   it("is disabled and does not toggle", async () => {
@@ -122,6 +122,6 @@ describe("Checkbox", () => {
     const cb = screen.getByRole("checkbox")
     cb.focus()
     await user.keyboard(" ")
-    expect(cb).toHaveAttribute("aria-checked", "true")
+    expect(cb).toBeChecked()
   })
 })

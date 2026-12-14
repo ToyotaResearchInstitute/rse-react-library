@@ -51,10 +51,6 @@ export function TokenProvider({ children }: TokenProps) {
   const [userEmail, setUserEmail] = useState('debug@gmail.com');
   const { authStatus } = useAuthenticator((context) => [context.authStatus]);
 
-  useEffect(() => {
-    currentSession();
-  }, []);
-
   const currentSession = async (): Promise<void> => {
     try {
       const tokens = (await fetchAuthSession()).tokens;
@@ -73,6 +69,16 @@ export function TokenProvider({ children }: TokenProps) {
       console.log(err);
     }
   };
+
+  useEffect(() => {
+    // currentSession is async: every setState it performs runs after
+    // `await fetchAuthSession()` resolves — asynchronously, long after this
+    // effect body has returned — so there is no synchronous setState and no
+    // cascading render here. The rule's call-graph analysis cannot see the
+    // async boundary of a named function.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    currentSession();
+  }, []);
 
   const value = useMemo(
     () => ({

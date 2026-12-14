@@ -29,23 +29,23 @@ describe("DotsLoader", () => {
   it("applies staggered animation delays", () => {
     const { container } = render(<DotsLoader />)
     const dots = container.querySelectorAll<HTMLElement>(".tri-animate-dot-bounce")
-    expect(dots[0]!.style.animationDelay).toBe("0s")
-    expect(dots[1]!.style.animationDelay).toBe("0.15s")
-    expect(dots[2]!.style.animationDelay).toBe("0.3s")
+    expect(dots[0]!).toHaveStyle({ animationDelay: "0s" })
+    expect(dots[1]!).toHaveStyle({ animationDelay: "0.15s" })
+    expect(dots[2]!).toHaveStyle({ animationDelay: "0.3s" })
   })
 
   it("applies default size of 6px to each dot", () => {
     const { container } = render(<DotsLoader />)
     const dot = container.querySelector<HTMLElement>(".tri-animate-dot-bounce")!
-    expect(dot.style.width).toBe("6px")
-    expect(dot.style.height).toBe("6px")
+    expect(dot).toHaveStyle({ width: "6px" })
+    expect(dot).toHaveStyle({ height: "6px" })
   })
 
   it("applies a custom size", () => {
     const { container } = render(<DotsLoader size={10} />)
     const dot = container.querySelector<HTMLElement>(".tri-animate-dot-bounce")!
-    expect(dot.style.width).toBe("10px")
-    expect(dot.style.height).toBe("10px")
+    expect(dot).toHaveStyle({ width: "10px" })
+    expect(dot).toHaveStyle({ height: "10px" })
   })
 
   it.each([

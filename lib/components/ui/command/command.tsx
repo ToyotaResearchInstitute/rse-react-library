@@ -58,6 +58,12 @@ const Command = React.forwardRef<HTMLDivElement, CommandProps>(
     React.useEffect(() => {
       const list = itemsRef.current
       if (list.length === 0) {
+        // The item registry lives in a ref populated by child components'
+        // effects, which run before this parent effect in the same commit, so
+        // it cannot be read during render. The update is guarded (only when
+        // the selection is invalid) and converges — the deps do not include
+        // the state it sets — so there are no cascading renders.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         if (activeValue !== null) setActiveValue(null)
       } else if (!activeValue || !list.includes(activeValue)) {
         setActiveValue(list[0] ?? null)
