@@ -63,7 +63,7 @@ describe("DateTimePicker", () => {
     await user.click(screen.getByRole("button", { name: "Apply" }))
 
     expect(onValueChange).toHaveBeenCalledTimes(1)
-    const arg = onValueChange.mock.calls[0][0] as DateTimeValue
+    const arg = onValueChange.mock.calls[0]?.[0] as DateTimeValue
     expect(arg.date?.getDate()).toBe(20)
     expect(arg.hour).toBe(9)
   })
@@ -81,7 +81,7 @@ describe("DateTimePicker", () => {
     await user.keyboard("8")
     await user.click(screen.getByRole("button", { name: "Apply" }))
 
-    const arg = onValueChange.mock.calls[0][0] as DateTimeValue
+    const arg = onValueChange.mock.calls[0]?.[0] as DateTimeValue
     expect(arg.hour).toBe(8)
   })
 
@@ -97,7 +97,7 @@ describe("DateTimePicker", () => {
     expect(hour).toHaveValue("9")
     await user.click(screen.getByRole("button", { name: "Apply" }))
 
-    const arg = onValueChange.mock.calls[0][0] as DateTimeValue
+    const arg = onValueChange.mock.calls[0]?.[0] as DateTimeValue
     expect(arg.hour).toBe(9)
   })
 
@@ -112,7 +112,7 @@ describe("DateTimePicker", () => {
     await user.type(hour, "99")
     await user.click(screen.getByRole("button", { name: "Apply" }))
 
-    const arg = onValueChange.mock.calls[0][0] as DateTimeValue
+    const arg = onValueChange.mock.calls[0]?.[0] as DateTimeValue
     expect(arg.hour).toBe(12)
   })
 
@@ -125,7 +125,7 @@ describe("DateTimePicker", () => {
     await user.click(await screen.findByRole("button", { name: "PM" }))
     await user.click(screen.getByRole("button", { name: "Apply" }))
 
-    const arg = onValueChange.mock.calls[0][0] as DateTimeValue
+    const arg = onValueChange.mock.calls[0]?.[0] as DateTimeValue
     expect(arg.meridiem).toBe("PM")
   })
 
@@ -138,7 +138,7 @@ describe("DateTimePicker", () => {
     await user.click(await screen.findByRole("button", { name: "5:00 PM" }))
     await user.click(screen.getByRole("button", { name: "Apply" }))
 
-    const arg = onValueChange.mock.calls[0][0] as DateTimeValue
+    const arg = onValueChange.mock.calls[0]?.[0] as DateTimeValue
     expect(arg.hour).toBe(5)
     expect(arg.minute).toBe(0)
     expect(arg.meridiem).toBe("PM")
@@ -152,7 +152,7 @@ describe("DateTimePicker", () => {
     await user.click(screen.getByRole("button", { name: /Jan 15, 2024/ }))
     await user.click(await screen.findByRole("button", { name: "Clear" }))
 
-    const arg = onValueChange.mock.calls[0][0] as DateTimeValue
+    const arg = onValueChange.mock.calls[0]?.[0] as DateTimeValue
     expect(arg.date).toBeUndefined()
   })
 

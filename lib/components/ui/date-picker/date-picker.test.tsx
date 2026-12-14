@@ -48,7 +48,7 @@ describe("DatePicker", () => {
     await user.click(screen.getByRole("button", { name: "Apply" }))
 
     expect(onValueChange).toHaveBeenCalledTimes(1)
-    const arg = onValueChange.mock.calls[0][0] as Date
+    const arg = onValueChange.mock.calls[0]?.[0] as Date
     expect(arg.getDate()).toBe(20)
     expect(arg.getMonth()).toBe(0)
   })
@@ -76,7 +76,7 @@ describe("DatePicker", () => {
     await user.click(screen.getByRole("button", { name: /Jan 15, 2024/ }))
     await user.click(await screen.findByRole("button", { name: "Apply" }))
 
-    const arg = onValueChange.mock.calls[0][0] as Date
+    const arg = onValueChange.mock.calls[0]?.[0] as Date
     expect(arg.getDate()).toBe(15)
   })
 

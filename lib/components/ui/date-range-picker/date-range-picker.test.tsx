@@ -63,7 +63,7 @@ describe("DateRangePicker", () => {
     await user.click(screen.getByRole("button", { name: "Apply" }))
 
     expect(onValueChange).toHaveBeenCalledTimes(1)
-    const range = onValueChange.mock.calls[0][0]
+    const range = onValueChange.mock.calls[0]?.[0]
     expect(range.from.getDate()).toBe(11)
     expect(range.to.getDate()).toBe(20)
   })
@@ -83,7 +83,7 @@ describe("DateRangePicker", () => {
     await user.click(screen.getByRole("button", { name: "11" }))
     await user.click(screen.getByRole("button", { name: "Apply" }))
 
-    const range = onValueChange.mock.calls[0][0]
+    const range = onValueChange.mock.calls[0]?.[0]
     expect(range.from.getDate()).toBe(11)
     expect(range.to.getDate()).toBe(20)
   })
@@ -98,7 +98,7 @@ describe("DateRangePicker", () => {
     await user.click(screen.getByRole("button", { name: "Apply" }))
 
     expect(onValueChange).toHaveBeenCalledTimes(1)
-    const range = onValueChange.mock.calls[0][0]
+    const range = onValueChange.mock.calls[0]?.[0]
     expect(range.from).toBeInstanceOf(Date)
     expect(range.to).toBeInstanceOf(Date)
     expect(range.from.getTime()).toBeLessThanOrEqual(range.to.getTime())
